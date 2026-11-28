@@ -72,12 +72,13 @@ class Models:
     materials: list[material.Material]
     samplers: list[Sampler]
     skinning: Skinning | None
-    lod_data: LodData | None
     morph_controller_names: list[str]
     animation_morph_names: list[str]
     material_animations: MaterialAnimations | None
     max_xyz: list[float]
     min_xyz: list[float]
+    lod_data: LodData | None
+    unks1_2_3: list[float] | None
     techniques: Techniques
 
     def __init__(
@@ -92,6 +93,7 @@ class Models:
         animation_morph_names: list[str],
         skinning: Skinning | None,
         lod_data: LodData | None,
+        unks1_2_3: list[float] | None,
         techniques: Techniques,
     ) -> None: ...
 
