@@ -1,6 +1,6 @@
 from typing import ClassVar
 
-from xc3_model_py import ImageTexture, MaterialAnimations, Techniques
+from xc3_model_py import ImageTexture, MaterialAnimations, Models, Techniques
 from xc3_model_py.shader_database import (
     OutputExpr,
     OutputExprXyz,
@@ -64,7 +64,9 @@ class Material:
         shader: ShaderProgram | None,
         fur_params: FurShellParams | None,
     ) -> None: ...
-    def output_assignments(self, textures: list[ImageTexture]) -> OutputAssignments: ...
+    def output_assignments(
+        self, models: Models, textures: list[ImageTexture], current_frame: float
+    ) -> OutputAssignments: ...
     def parameters(
         self,
         material_animations: MaterialAnimations | None,
