@@ -244,7 +244,9 @@ class MaterialParameters:
         aa_map: list[list[float]] | None,
         ava_skin: list[list[float]] | None,
     ) -> None: ...
-    def get_parameter(self, parameter: Parameter) -> float | None: ...
+    def get_parameter(
+        self, parameter: Parameter, exprs: list[OutputExpr]
+    ) -> float | None: ...
 
 class Texture:
     image_texture_index: int
