@@ -169,13 +169,18 @@ class MaterialAnimGroup:
 
 class MaterialAnimEntry:
     tracks: list[MaterialAnimTrack]
+    work_value_index: int
 
 class MaterialAnimTrack:
+    flags: MaterialAnimTrackFlags
     track_type: MaterialAnimTrackType
     work_value_index: int
     keys: list[MaterialAnimKey]
     frame_start: int
     frame_end: int
+
+class MaterialAnimTrackFlags:
+    pass
 
 class MaterialAnimTrackType:
     ScaleU: ClassVar[MaterialAnimTrackType]
@@ -198,6 +203,10 @@ class MaterialAnimKey:
     in_tangent: float
     value: float
     frame: int
+    flags: MaterialAnimKeyFlags
+
+class MaterialAnimKeyFlags:
+    pass
 
 class Skeleton:
     bones: list[Bone]

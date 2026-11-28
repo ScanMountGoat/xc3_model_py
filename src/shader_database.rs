@@ -42,6 +42,9 @@ python_enum!(
     NormalMapX,
     NormalMapY,
     NormalMapZ,
+    NormalMapIntensityX,
+    NormalMapIntensityY,
+    NormalMapIntensityZ,
     MonochromeX,
     MonochromeY,
     MonochromeZ,
@@ -89,7 +92,10 @@ python_enum!(
     SkinPointX,
     SkinPointY,
     SkinPointZ,
-    IsNaN
+    IsNaN,
+    ValInfIntensityX,
+    ValInfIntensityY,
+    ValInfIntensityZ
 );
 
 python_enum!(
@@ -184,8 +190,6 @@ pub mod shader_database {
     pub struct ShaderProgram {
         pub output_dependencies: TypedDict<String, usize>,
         pub outline_width: Option<Value>,
-        pub normal_intensity: Option<usize>,
-        pub val_inf_intensity: Option<usize>,
         pub discard_condition: Option<usize>,
         pub exprs: TypedList<OutputExpr>,
         pub output_dependencies_xyz: TypedDict<String, usize>,

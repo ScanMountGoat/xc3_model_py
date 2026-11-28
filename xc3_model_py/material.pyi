@@ -1,6 +1,6 @@
 from typing import ClassVar
 
-from xc3_model_py import ImageTexture
+from xc3_model_py import ImageTexture, MaterialAnimations, Techniques
 from xc3_model_py.shader_database import (
     OutputExpr,
     OutputExprXyz,
@@ -65,6 +65,13 @@ class Material:
         fur_params: FurShellParams | None,
     ) -> None: ...
     def output_assignments(self, textures: list[ImageTexture]) -> OutputAssignments: ...
+    def parameters(
+        self,
+        material_animations: MaterialAnimations | None,
+        unks1_2_3: list[float] | None,
+        techniques: Techniques,
+        current_frame: float,
+    ) -> MaterialParameters: ...
     def alpha_texture_channel_index(self) -> int: ...
 
 class MaterialTechnique:
@@ -329,8 +336,6 @@ class FurShellParams:
 class OutputAssignments:
     output_assignments: list[OutputAssignment]
     outline_width: Value | None
-    normal_intensity: int | None
-    val_inf_intensity: int | None
     discard_condition: int | None
     exprs: list[OutputExpr]
     exprs_xyz: list[OutputExprXyz]

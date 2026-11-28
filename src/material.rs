@@ -394,15 +394,19 @@ pub mod material {
             &self,
             py: Python,
             material_animations: Option<MaterialAnimations>,
+            unks1_2_3: Option<[f32; 8]>,
             techniques: &Techniques,
             current_frame: f32,
         ) -> PyResult<MaterialParameters> {
             let material_animations: Option<xc3_model::MaterialAnimations> =
                 material_animations.map_py(py)?;
-            let parameters: xc3_model::material::MaterialParameters = self
-                .clone()
-                .map_py(py)?
-                .parameters(material_animations.as_ref(), &techniques.0, current_frame);
+            let parameters: xc3_model::material::MaterialParameters =
+                self.clone().map_py(py)?.parameters(
+                    material_animations.as_ref(),
+                    unks1_2_3,
+                    &techniques.0,
+                    current_frame,
+                );
             parameters.map_py(py)
         }
 
@@ -639,10 +643,17 @@ pub mod material {
             }
         }
 
-        fn get_parameter(&self, py: Python, parameter: Parameter) -> PyResult<Option<f32>> {
+        fn get_parameter(
+            &self,
+            py: Python,
+            parameter: Parameter,
+            exprs: TypedList<OutputExpr>,
+        ) -> PyResult<Option<f32>> {
             let params: xc3_model::material::MaterialParameters = self.clone().map_py(py)?;
+            let exprs: Vec<xc3_model::shader_database::OutputExpr> = exprs.map_py(py)?;
+
             let parameter: xc3_model::shader_database::Parameter = parameter.map_py(py)?;
-            Ok(params.get_parameter(&parameter))
+            Ok(params.get_parameter(&parameter, &exprs))
         }
     }
 
@@ -748,8 +759,6 @@ pub mod material {
     pub struct OutputAssignments {
         pub output_assignments: [OutputAssignment; 6],
         pub outline_width: Option<Value>,
-        pub normal_intensity: Option<usize>,
-        pub val_inf_intensity: Option<usize>,
         pub discard_condition: Option<usize>,
         pub exprs: TypedList<OutputExpr>,
         pub exprs_xyz: TypedList<OutputExprXyz>,

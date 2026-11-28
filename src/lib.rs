@@ -248,6 +248,9 @@ mod xc3_model_py {
             into(map_py::helpers::from_option_py)
         )]
         pub lod_data: Option<Py<LodData>>,
+
+        pub unks1_2_3: Option<[f32; 8]>,
+
         // TODO: how to handle techniques?
         pub techniques: Techniques,
     }
@@ -266,6 +269,7 @@ mod xc3_model_py {
             animation_morph_names: TypedList<String>,
             skinning: Option<Py<Skinning>>,
             lod_data: Option<Py<LodData>>,
+            unks1_2_3: Option<[f32; 8]>,
             techniques: Techniques,
         ) -> Self {
             Self {
@@ -279,6 +283,7 @@ mod xc3_model_py {
                 animation_morph_names,
                 max_xyz,
                 min_xyz,
+                unks1_2_3,
                 techniques,
             }
         }
@@ -447,18 +452,26 @@ mod xc3_model_py {
     #[map(xc3_model::MaterialAnimEntry)]
     pub struct MaterialAnimEntry {
         pub tracks: TypedList<MaterialAnimTrack>,
+        pub work_value_index: usize,
     }
 
     #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy)]
     #[map(xc3_model::MaterialAnimTrack)]
     pub struct MaterialAnimTrack {
+        pub flags: MaterialAnimTrackFlags,
         pub track_type: MaterialAnimTrackType,
         pub work_value_index: usize,
         pub keys: TypedList<MaterialAnimKey>,
         pub frame_start: usize,
         pub frame_end: usize,
     }
+
+    // TODO: macro for generating python class for bilge bitfield.
+    #[pyclass(from_py_object)]
+    #[derive(Debug, Clone, MapPy)]
+    #[map(xc3_model::MaterialAnimTrackFlags)]
+    pub struct MaterialAnimTrackFlags(pub xc3_model::MaterialAnimTrackFlags);
 
     #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy)]
@@ -468,7 +481,14 @@ mod xc3_model_py {
         pub in_tangent: f32,
         pub value: f32,
         pub frame: usize,
+        pub flags: MaterialAnimKeyFlags,
     }
+
+    // TODO: macro for generating python class for bilge bitfield.
+    #[pyclass(from_py_object)]
+    #[derive(Debug, Clone, MapPy)]
+    #[map(xc3_model::MaterialAnimKeyFlags)]
+    pub struct MaterialAnimKeyFlags(pub xc3_model::MaterialAnimKeyFlags);
 
     #[pyclass(get_all, set_all, from_py_object)]
     #[derive(Debug, Clone, MapPy)]

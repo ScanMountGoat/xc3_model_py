@@ -8,8 +8,6 @@ class ShaderDatabase:
 class ShaderProgram:
     output_dependencies: dict[str, int]
     outline_width: Value | None
-    normal_intensity: int | None
-    val_inf_intensity: int | None
     discard_condition: int | None
     exprs: list[OutputExpr]
 
@@ -92,6 +90,9 @@ class Operation:
     NormalMapX: ClassVar[Operation]
     NormalMapY: ClassVar[Operation]
     NormalMapZ: ClassVar[Operation]
+    NormalMapIntensityX: ClassVar[Operation]
+    NormalMapIntensityY: ClassVar[Operation]
+    NormalMapIntensityZ: ClassVar[Operation]
     MonochromeX: ClassVar[Operation]
     MonochromeY: ClassVar[Operation]
     MonochromeZ: ClassVar[Operation]
@@ -140,6 +141,9 @@ class Operation:
     SkinPointY: ClassVar[Operation]
     SkinPointZ: ClassVar[Operation]
     IsNaN: ClassVar[Operation]
+    ValInfIntensityX: ClassVar[Operation]
+    ValInfIntensityY: ClassVar[Operation]
+    ValInfIntensityZ: ClassVar[Operation]
 
 class OutputExprXyz:
     def func(self) -> OutputExprFuncXyz | None: ...

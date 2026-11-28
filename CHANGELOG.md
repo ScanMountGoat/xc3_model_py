@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Added field `label` to `MapRoot`.
 * Added field `index2` to `shader_database.Parameter` and `shader_database.ParameterXyz`.
 * Added field `material_animations` to `Models` and associated types.
-* Added field `techniques` to `Models` and associated type.
+* Added fields `techniques` to `Models` and associated type.
+* Added field `unks1_2_3` to  `Models`.
 * Added optional parameter `part_id` to `load_maps` to determine what portion of a map to load.
 * Added `models` and `current_frame` parameters to `material.Material.output_assignments`.
 
@@ -40,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 * Removed `material.Assignment` and associated types and replaced with `shader_database.OutputExpr`.
 * Removed `material.OutputAssignment.merge_xyz` method. Use the new fields instead.
+* Removed fields `normal_intensity` and `val_inf_intensity` from `shader_database.ShaderProgram` and `material.OutputAssignments`. Use the new database operations instead.
 
 ## 0.16.0 - 2026-05-26
 ### Added
