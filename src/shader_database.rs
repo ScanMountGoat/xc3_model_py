@@ -292,7 +292,7 @@ pub mod shader_database {
 
         pub fn float(&self) -> Option<f32> {
             match &self.0 {
-                xc3_model::shader_database::Value::Float(c) => Some(c.0),
+                xc3_model::shader_database::Value::Float(f) => Some(f.to_float()),
                 _ => None,
             }
         }
@@ -406,7 +406,9 @@ pub mod shader_database {
 
         pub fn float(&self) -> Option<(f32, f32, f32)> {
             match self.0 {
-                xc3_model::shader_database::ValueXyz::Float(f) => Some((f[0].0, f[1].0, f[2].0)),
+                xc3_model::shader_database::ValueXyz::Float(f) => {
+                    Some((f[0].to_float(), f[1].to_float(), f[2].to_float()))
+                }
                 _ => None,
             }
         }
