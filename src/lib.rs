@@ -593,7 +593,7 @@ mod xc3_model_py {
 
     // Helper types for enabling parallel encoding.
     // TODO: Initialize this without copies?
-    #[pyclass(get_all, set_all, skip_from_py_object)]
+    #[pyclass(get_all, set_all)]
     pub struct EncodeSurfaceRgba32FloatArgs {
         pub width: u32,
         pub height: u32,
