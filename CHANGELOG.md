@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Renamed field `material.Material.m_unks1_3`, to `material.Material.variable_anim_group_index`.
 * Renamed field `material.Material.m_unks1_4`, to `material.Material.plane_matrix_anim_group_index`.
 * Renamed field `material.MaterialParameters.mdl_param` to `material.MaterialParameters.model_param`.
+* Renamed field `shader_database.ShaderProgram.output_dependencies` to `shader_database.ShaderProgram.output_exprs`.
+* Renamed field `shader_database.ShaderProgram.output_dependencies_xyz` to `shader_database.ShaderProgram.output_exprs_xyz`.
 
 ### Removed
 * Removed `material.Assignment` and associated types and replaced with `shader_database.OutputExpr`.

@@ -128,6 +128,8 @@ python_enum!(
     Greater,
     LessEqual,
     GreaterEqual,
+    NormalMap,
+    NormalMapIntensity,
     Monochrome,
     Negate,
     Float,
@@ -146,7 +148,10 @@ python_enum!(
     Log2,
     Sin,
     Cos,
-    Normalize
+    Normalize,
+    SkinVector,
+    SkinPoint,
+    ValInfIntensity
 );
 
 python_enum!(
@@ -188,11 +193,11 @@ pub mod shader_database {
     #[derive(Debug, Clone, MapPy)]
     #[map(xc3_model::shader_database::ShaderProgram)]
     pub struct ShaderProgram {
-        pub output_dependencies: TypedDict<String, usize>,
+        pub output_exprs: TypedDict<String, usize>,
         pub outline_width: Option<Value>,
         pub discard_condition: Option<usize>,
         pub exprs: TypedList<OutputExpr>,
-        pub output_dependencies_xyz: TypedDict<String, usize>,
+        pub output_exprs_xyz: TypedDict<String, usize>,
         pub exprs_xyz: TypedList<OutputExprXyz>,
     }
 

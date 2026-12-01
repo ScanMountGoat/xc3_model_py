@@ -6,10 +6,12 @@ class ShaderDatabase:
     def from_file(path: str) -> ShaderDatabase: ...
 
 class ShaderProgram:
-    output_dependencies: dict[str, int]
+    output_exprs: dict[str, int]
     outline_width: Value | None
     discard_condition: int | None
     exprs: list[OutputExpr]
+    output_exprs_xyz: dict[str, int]
+    exprs_xyz: list[OutputExprXyz]
 
 class OutputExpr:
     def func(self) -> OutputExprFunc | None: ...
