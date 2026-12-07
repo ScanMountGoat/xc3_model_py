@@ -295,9 +295,23 @@ pub mod shader_database {
             }
         }
 
+        pub fn uint(&self) -> Option<u32> {
+            match &self.0 {
+                xc3_model::shader_database::Value::Uint(u) => Some(*u),
+                _ => None,
+            }
+        }
+
         pub fn float(&self) -> Option<f32> {
             match &self.0 {
                 xc3_model::shader_database::Value::Float(f) => Some(f.to_float()),
+                _ => None,
+            }
+        }
+
+        pub fn bool(&self) -> Option<bool> {
+            match &self.0 {
+                xc3_model::shader_database::Value::Bool(b) => Some(*b),
                 _ => None,
             }
         }

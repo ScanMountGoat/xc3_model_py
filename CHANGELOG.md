@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Added field `unks1_2_3` to  `Models`.
 * Added optional parameter `part_id` to `load_maps` to determine what portion of a map to load.
 * Added `models` and `current_frame` parameters to `material.Material.output_assignments`.
+* Added methods `uint` and `bool` to `shader_database.Value`.
 
 ### Changed
 * Renamed `shader_database.Dependency` to `shader_database.Value` and updated associated type names.
