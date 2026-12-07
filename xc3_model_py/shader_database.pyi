@@ -194,6 +194,8 @@ class OperationXyz:
     Greater: ClassVar[OperationXyz]
     LessEqual: ClassVar[OperationXyz]
     GreaterEqual: ClassVar[OperationXyz]
+    NormalMap: ClassVar[OperationXyz]
+    NormalMapIntensity: ClassVar[OperationXyz]
     Monochrome: ClassVar[OperationXyz]
     Negate: ClassVar[OperationXyz]
     Float: ClassVar[OperationXyz]
@@ -213,6 +215,9 @@ class OperationXyz:
     Sin: ClassVar[OperationXyz]
     Cos: ClassVar[OperationXyz]
     Normalize: ClassVar[OperationXyz]
+    SkinVector: ClassVar[OperationXyz]
+    SkinPoint: ClassVar[OperationXyz]
+    ValInfIntensity: ClassVar[OperationXyz]
 
 class TextureXyz:
     name: str
