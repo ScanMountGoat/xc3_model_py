@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
         custom-target: ['false']
         os: [ubuntu-latest, windows-latest]
     steps:
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Build wheel
         uses: PyO3/maturin-action@v1
@@ -35,25 +37,23 @@ jobs:
       - name: PyPi publish
         if: github.event_name == 'release' && github.event.action == 'created'
         env:
-          MATURIN_PASSWORD: ${{ secrets.PYPI }}
-        uses: PyO3/maturin-action@v1
-        with:
-          command: publish
-          container: off
-          args: --username __token__  --interpreter python${{matrix.python-version}}
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI }}
+        run: uv publish target/wheels/xc3_model_py*.whl
 
   build-macos:
     runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
         target: ['x86_64-apple-darwin', 'aarch64-apple-darwin']
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install latest stable
         uses: dtolnay/rust-toolchain@stable
@@ -78,10 +78,5 @@ jobs:
       - name: PyPi publish
         if: github.event_name == 'release' && github.event.action == 'created'
         env:
-          MATURIN_PASSWORD: ${{ secrets.PYPI }}
-        uses: PyO3/maturin-action@v1
-        with:
-          command: publish
-          container: off
-          args: --username __token__  --interpreter python${{matrix.python-version}} --target ${{matrix.target}}
-        
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI }}
+        run: uv publish target/wheels/xc3_model_py*.whl
